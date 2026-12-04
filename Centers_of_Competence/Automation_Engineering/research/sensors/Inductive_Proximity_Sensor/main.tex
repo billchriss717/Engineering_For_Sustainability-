@@ -1,0 +1,63 @@
+\documentclass[10pt, a4paper]{article}
+\input{preamble.tex}
+
+% Title
+\title{
+
+  {
+    \bfseries
+  \color{navyblue} Inductive Proximity Sensor
+  }\\
+
+  \large Technical Summary
+}
+
+\author{
+  Tadouanla Guetchuin Billy \\ 
+  28177
+}
+
+% ====================================================================================
+\begin{document}
+\maketitle
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+\begin{abstract}
+  A technical summary investigating an \textbf{Inductive Proximity Sensor}; physical operating
+  principle, technical characteristics, industrial application and principle used in industrial automation.
+\end{abstract}
+
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\section*{Inductive Proximity Sensors}
+
+\textbf{Functional Purpose:} An inductive proximity sensor is a non-contact electronic switch that detects metallic targets without touching them, avoiding mechanical wear and contact bounce in automated equipment \cite{pepperlfuchs_inductive_gp28703, keyence_proximity_info}.
+
+\textbf{Physical Operating Principle:} An internal high-frequency oscillator drives a coil to produce an alternating electromagnetic field at the sensing face \cite{pepperlfuchs_inductive_gp28703, keyence_proximity_info}. When a conductive metal target enters this field, electromagnetic induction creates eddy currents inside the target (alongside remagnetization losses in ferromagnetic materials), extracting energy from the field \cite{pepperlfuchs_inductive_gp28703}. As the target approaches, induced currents and oscillator load increase, damping oscillation amplitude until a detector and threshold comparator switch the output \cite{pepperlfuchs_inductive_gp28703, keyence_proximity_info}.
+
+\begin{figure}
+  \centering
+  \includegraphics[scale=0.2]{figures/high_level_functioning_mechanism_Inductive_Proximity_sensor.png}
+  \includegraphics[scale=0.2]{figures/wave_profile.png}
+  \caption{Wave profile and internal detection mechanism of an inductive proximity sensor (source: \cite{keyence_proximity_info})}
+  \label{fig:I_W}
+\end{figure}
+
+\textbf{Internal Structure \& Electrical Interfaces:} Standard units combine a sensing coil and LC oscillator, amplitude/threshold detector with hysteresis, switching output stage, and short-circuit/reverse-polarity protection inside a metal or plastic housing \cite{keyence_proximity_info, omron_proximity_guide}. Typical electrical interfaces use 2- or 3-wire DC circuits (commonly 10--30\,V DC) with normally open (NO) or normally closed (NC) logic and PNP or NPN outputs \cite{omron_proximity_guide}.
+
+\textbf{Specifications \& Performance:}
+\begin{itemize}
+  \item \textbf{Operating \& Measuring Range:} Typically from a few millimeters up to tens of millimeters depending on barrel size and flush (shielded) vs.\ non-flush (unshielded) mounting; engineers generally design around roughly 70--80\% of rated sensing distance for reliable operation \cite{keyence_proximity_info, omron_proximity_guide}.
+  \item \textbf{Accuracy, Repeatability \& Response Time:} High repeatability under steady conditions with built-in hysteresis (often around 10--20\% of sensing distance) to prevent chatter, paired with fast electronic response times and high switching frequencies \cite{omron_proximity_guide}.
+  \item \textbf{Environmental Limits:} Tolerates dust, dirt, oil mist, and moisture well when sealed, but cannot detect non-metals (plastics, glass, wood, liquids), has shorter range than optical sensors, and shifts with target alloy, surrounding metal, or temperature changes \cite{keyence_proximity_info, omron_proximity_guide}.
+\end{itemize}
+
+\textbf{Pros, Cons \& Applications:} Advantages include contactless durability, high repeatability, fast switching, and strong immunity to surface contamination and optical interference; disadvantages include metal-only detection, short range, and sensitivity to target material and adjacent metal \cite{keyence_proximity_info, omron_proximity_guide}. Widely used in conveyors, machine tools, packaging, and assembly lines---for example, detecting metal brackets moving along a conveyor belt to trigger a PLC counter or sorting actuator \cite{keyence_proximity_info, omron_proximity_guide}.
+
+% [DIAGRAM PLACEMENT 2 (Optional if space allows): Conveyor / application setup diagram]
+
+\clearpage
+\printbibliography
+\end{document}

@@ -1,0 +1,146 @@
+\section{DETAILED DESIGN AND COMPONENT SELECTION}
+This section describes the selected concept and the planned arrangement of its main components. The design is based on Concept 2 from the value analysis: a double-acting pneumatic cylinder, a proximity optical sensor for bottle-orientation detection, and two proximity optical sensors for conveyor-speed measurement. Exact component model numbers and electrical or pneumatic ratings are not specified here because they have not yet been confirmed.
+
+\subsection{Selected Components and Their Functions}
+\begin{table}[htbp]
+  \centering
+  \caption{Selected components, functions, and design considerations}
+  \label{tab:selected_components}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{0.23\textwidth} >{\raggedright\arraybackslash}p{0.35\textwidth} >{\raggedright\arraybackslash}p{0.34\textwidth}}
+    \toprule
+    \textbf{Component}                        & \textbf{Function in the module}                                                                             & \textbf{Design consideration}                                                                                       \\
+    \midrule
+    \textbf{Proximity optical sensor}         & Detects the bottle and provides the signal used to identify its orientation.                                & The sensor position and detection response must allow the PLC to distinguish a lying bottle from a standing bottle. \\ \addlinespace[4pt]
+    \textbf{Proximity optical sensor S1}      & Provides the second speed-detection signal for measuring conveyor movement; the bottle reaches S1 after S2. & Mounted 5\,cm downstream from S2, at the second measurement position.                                               \\ \addlinespace[4pt]
+    \textbf{Proximity optical sensor S2}      & Provides the first speed-detection signal for measuring conveyor movement; the bottle reaches S2 first.     & Mounted 5\,cm upstream from S1, at the first measurement position.                                                  \\ \addlinespace[4pt]
+    \textbf{Double-acting pneumatic cylinder} & Moves the separation mechanism to push a lying bottle out of the conveyor and then retracts.                & Requires controlled air supply and suitable valve control for extension and retraction.                             \\ \addlinespace[4pt]
+    \textbf{PLC}                              & Processes sensor signals, determines the bottle condition and controls the actuator sequence.               & The control program must prevent removal of upright bottles and coordinate detection with actuator timing.          \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+
+\subsection{Sensor Arrangement and Conveyor Measurement}
+S2 is the first proximity optical sensor encountered by a bottle, followed by S1 as the second sensor. Both are positioned beside the conveyor belt at a height of 4 cm above the belt, with 5 cm (0.05 m) between them. The optical proximity sensor, S3, is positioned directly above S1 on the same vertical axis. S2 and S1 provide the two timing signals for conveyor-speed measurement, while S3 is used to distinguish a standing bottle from a lying bottle.\\
+
+The height of S3 is selected based on the bottle height. The bottle is 11.6 cm high when standing. With S3 positioned 10 cm above the conveyor belt, a standing bottle reaches and interrupts the sensor beam, so the PLC identifies it as upright and allows it to pass. When the bottle is lying down, its vertical profile is below the 10 cm sensing level; S3 therefore does not receive the same detection signal. The PLC interprets this missing upper-sensor signal, together with the lower-sensor detection, as a lying bottle and commands the rejection sequence.\\
+\begin{center}
+  Conveyor speed is calculated using the relationship:
+\end{center}
+$$
+  v = \frac{d}{\Delta t}
+$$
+
+where v is conveyor speed in metres per second (m/s), d is the distance between the two sensing positions (0.05 m), and $\Delta t$ is the measured time interval in seconds. The PLC can use this measured speed to estimate when the detected bottle will reach the actuator position.\\
+
+The actuator is positioned 10 cm downstream from S1 in the direction of belt movement. This gives a nominal S1-to-actuator distance of 0.10 m. The PLC can estimate the travel time from S1 to the actuator using $t = \frac{0.10}{v}$. The final timing must also account for the sensor response, PLC scan and processing time, valve response, and cylinder movement time.
+
+The current layout places the actuator 10 cm downstream from S1 in the direction of conveyor travel. A bottle therefore passes S2 first, then S1, before reaching the actuator. The 5 cm distance between S2 and S1 is used for speed measurement; the 10 cm distance from S1 to the actuator is used to estimate the remaining travel time.\\
+
+The sensor arrangement uses a 5 cm distance between the two speed-detection positions to calculate conveyor speed. The actuator is positioned 10 cm downstream from S1, allowing the PLC to estimate the bottle's remaining travel time before ejection. The detection truth table defines the intended responses for an empty conveyor, a lying bottle, an upright bottle and an unexpected sensor state. The mechanical concept also provides an adjustable actuator frame, protective guarding and a collection bin opposite the pusher.\\
+
+
+\Cref{fig:plan-set}  shows the planned arrangement of the PLC, sensors, double-acting pneumatic actuator, air supply and collection bin. The conveyor moves from right to left, so a bottle passes S2 first, then S1, and subsequently reaches the actuator. S2 and S1 are separated by 5 cm, and the actuator is located 10 cm downstream from S1. The two lower proximity optical sensors are positioned 4 cm above the belt. The upper optical sensor S3 is positioned 10 cm above the belt, directly above S1.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[scale=0.25]{figures/wiring_connection.jpg}
+  \caption{Planned sensor, actuator, PLC and collection-bin layout with the specified installation distances.
+    (AI Modified)}
+  \label{fig:plan-set}
+\end{figure}
+
+\subsection{Sensor Mounting Constraints}
+A three Optical Proximity sensors set up S1, S2, and S3 (\Cref{fig:plan-set} ).
+\begin{itemize}
+  \item Sensors S1 and S2 are levelled and mounted on two separate mounting plates.
+  \item The mounting plates are mounted on the exterior side of the conveyor belt and levelled with the surface of the belt as shown in  \Cref{fig:sensor-setup}.
+  \item Sensors S1 and S3 are vertically mounted on top of each other using a mounting bracket with a 6 cm distance between their emitters/receivers housings for proper bottle orientation detection.
+  \item S1’s emitter/receiver housing is at a 4 cm vertical distance from its mounting plate and the belt’s surface.
+  \item S2 is positioned 5 cm away from sensors S1 and S3 in order to detect incoming bottles for bottle speed computation.
+\end{itemize}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[scale=0.35]{figures/setup_AI.jpg}
+  \caption{Optical proximity sensor setup, mounting positions and distances between sensors. note that S2 and S3 positions are exchanged here}
+  \label{fig:sensor-setup}
+\end{figure}
+
+\subsection{ Sensor Detection Logic}
+\begin{table}[htbp]
+  \centering
+  \caption{Detection types, descriptions, and project applications}
+  \label{tab:detection_types}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{0.22\textwidth} >{\raggedright\arraybackslash}p{0.34\textwidth} >{\raggedright\arraybackslash}p{0.36\textwidth}}
+    \toprule
+    \textbf{Detection type}     & \textbf{Description}                                               & \textbf{Application in our project}                                               \\
+    \midrule
+    \textbf{Presence detection} & Detects whether an object is present or absent.                    & Identifies bottles moving along the conveyor.                                     \\ \addlinespace[4pt]
+    \textbf{Colour detection}   & Detects differences in reflected light for the object surfaces.    & The sensor uses red light reflection though the bottle is transparent.            \\ \addlinespace[4pt]
+    \textbf{Height detection}   & Determines whether an object reaches a particular detection level. & Distinguishes standing bottles from lying bottles using different sensor heights. \\ \addlinespace[4pt]
+    \textbf{Material detection} & Detects objects through reflected light.                           & Detects transparent plastic bottles.                                              \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+The sensor signals are evaluated together to distinguish an empty conveyor, a lying bottle and an upright bottle. The  truth table in \Cref{tab:plc_detection_logic} follows the detection logic specified in the project reference document. Here, “blocked” means that the sensor detects an object in its sensing path, while “clear” means that no object is detected. The terms low-level and high-level describe the two logical detection channels in the reference truth table; their exact mapping to S1, S2 and S3 must be confirmed when the final sensor wiring and PLC logic are implemented.\\
+
+The PLC should use the combined sensor states rather than relying on a single sensor. The response to an invalid or unexpected state should be confirmed during commissioning, including how the system indicates the fault and whether the conveyor is stopped or allowed to continue. The selected Festo sensor has a maximum switching frequency of 1,000 Hz, which corresponds to a switching period of 1 millisecond (ms) at its maximum operating frequency. This means the sensor can switch its output up to 1,000 times per second under the specified operating conditions. However, the overall system response time will also depend on other factors, such as the conveyor belt speed and PLC processing time.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Sensor detection states, interpretation, and PLC response}
+  \label{tab:plc_detection_logic}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{0.20\textwidth} >{\raggedright\arraybackslash}p{0.20\textwidth} >{\raggedright\arraybackslash}p{0.22\textwidth} >{\raggedright\arraybackslash}p{0.30\textwidth}}
+    \toprule
+    \textbf{Low-level detection} & \textbf{High-level detection} & \textbf{Interpretation}        & \textbf{PLC response}                                               \\
+    \midrule
+    Clear                        & Clear                         & Empty conveyor                 & No action; continue monitoring.                                     \\ \addlinespace[4pt]
+    Blocked                      & Clear                         & Lying bottle detected          & Start the ejection timing sequence.                                 \\ \addlinespace[4pt]
+    Blocked                      & Blocked                       & Upright bottle detected        & Allow the bottle to pass; do not eject.                             \\ \addlinespace[4pt]
+    Clear                        & Blocked                       & Sensor fault or foreign object & Enter an error condition and prevent normal ejection until checked. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Sensor Wiring and PLC Input Mapping}
+The three sensors require a suitable 24 V DC supply and connection of their switching outputs to PLC digital inputs. The exact PNP or NPN output type, terminal numbers and PLC input addresses must be taken from the selected sensor datasheets and the laboratory PLC configuration. These details are not specified in the project reference and are therefore left for confirmation.\\
+
+\begin{table}[htbp]
+  \centering
+  \caption{Sensor power supply and PLC input allocation.}
+  \label{tab:sensor_plc_allocation}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{0.23\textwidth} >{\raggedright\arraybackslash}p{0.28\textwidth} >{\raggedright\arraybackslash}p{0.26\textwidth} >{\raggedright\arraybackslash}p{0.15\textwidth}}
+    \toprule
+    \textbf{Sensor}                  & \textbf{Purpose}                                & \textbf{Power connection}                       & \textbf{PLC input} \\
+    \midrule
+    \textbf{S1 -- Proximity optical} & Second speed-detection signal                   & 24\,V DC supply; verify polarity from datasheet & To be assigned     \\ \addlinespace[4pt]
+    \textbf{S2 -- Proximity optical} & First speed-detection signal; 5\,cm before S1   & 24\,V DC supply; verify polarity from datasheet & To be assigned     \\ \addlinespace[4pt]
+    \textbf{S3 -- Proximity optical} & Bottle-orientation detection; 10\,cm above belt & 24\,V DC supply; verify polarity from datasheet & To be assigned     \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Pneumatic Separation Mechanism}
+Concept 2 uses a double-acting pneumatic cylinder. Compressed air is supplied alternately to the two cylinder chambers so that the piston rod can extend and retract under pneumatic power. During the separation cycle, the PLC commands the directional control valve to extend the cylinder when a lying bottle has been confirmed and is approaching the ejection point. The extended mechanism pushes the bottle through the opening in the conveyor frame and into the collection bin. The valve is then switched to retract the cylinder so that the mechanism returns to its home position for the next bottle.\\
+The actuator must be mounted so that its movement is aligned with the intended ejection path. The stroke length, bore, operating pressure, valve type, flow-control settings and mounting dimensions must be confirmed during detailed component selection and testing; they are not assumed in this report.
+
+% \subsection{ PLC Control Sequence}
+% \begin{table}[htbp]
+%   \centering
+%   \caption{PLC control sequence.}
+%   \label{tab:plc_control_sequence}
+%   \begin{tabular}{>{\raggedright\arraybackslash}p{0.20\textwidth} >{\raggedright\arraybackslash}p{0.35\textwidth} >{\raggedright\arraybackslash}p{0.37\textwidth}}
+%     \toprule
+%     \textbf{Step}                 & \textbf{Input / condition}                                                       & \textbf{PLC action}                                                                   \\
+%     \midrule
+%     \textbf{1. Detection}         & A bottle reaches the optical detection area.                                     & Read the orientation-detection signal.                                                \\ \addlinespace[4pt]
+%     \textbf{2. Speed measurement} & Speed measurement: the bottle passes S2 and then S1.                             & Measure the time interval between the S2 and S1 signals and calculate conveyor speed. \\ \addlinespace[4pt]
+%     \textbf{3. Decision}          & The orientation result and bottle position are available.                        & Determine whether the bottle is lying and should be removed.                          \\ \addlinespace[4pt]
+%     \textbf{4. Timing}            & A lying bottle is travelling towards the actuator.                               & Estimate arrival time using the S1-to-actuator distance and measured speed.           \\ \addlinespace[4pt]
+%     \textbf{5. Separation}        & The bottle reaches the ejection position and safety conditions permit operation. & Command the valve to extend the double-acting cylinder.                               \\ \addlinespace[4pt]
+%     \textbf{6. Return}            & The separation stroke is complete.                                               & Command the valve to retract the cylinder and prepare for the next bottle.            \\ \addlinespace[4pt]
+%     \textbf{7. Safety}            & Emergency stop is activated or an unsafe condition occurs.                       & Stop the automatic sequence and place the system in its defined safe state.           \\
+%     \bottomrule
+%   \end{tabular}
+% \end{table}
+%

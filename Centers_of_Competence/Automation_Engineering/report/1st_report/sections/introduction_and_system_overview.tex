@@ -1,0 +1,21 @@
+\section{INTRODUCTION AND SYSTEM OVERVIEW}
+\subsection{Problem Statement}
+In a continuous conveyor process, bottles may travel in different orientations. Bottles lying horizontally on the conveyor need to be identified and removed, while bottles in the intended upright position should continue along the production flow. Removing a bottle in the wrong orientation manually or interrupting the conveyor would reduce the continuity of the process. The project therefore addresses the development of an automated separation module for identifying and removing lying cylindrical bottles from the existing Versaflex chain conveyor.
+
+\subsection{Project Objective}
+The objective is to design and program an add-on separation module that uses sensors to detect bottle orientation and monitor conveyor movement, allowing the system to identify lying bottles while allowing upright bottles to pass. In the selected concept, a proximity optical sensor is used for orientation detection and two proximity optical sensors are used for speed detection. The sensor signals are processed by the existing laboratory programmable logic controller (PLC), which coordinates the removal mechanism when a lying bottle is detected. The module is intended to operate with the continuously running conveyor with minor modifications to the conveyor belt frame.
+
+\subsection{System Overview and Boundary}
+The system consists of the existing conveyor, bottle-detection and speed-detection functions, a PLC-based control unit, a separation actuator and a collection bin. Bottles are transported by the conveyor through the detection area. The sensing functions provide information about the bottle and conveyor movement to the PLC. Based on the detection result, the PLC determines whether the bottle should pass through or whether the separation mechanism should be activated. A bottle identified as lying is directed away from the conveyor into the collection area; a bottle that is not selected for removal continues along the conveyor.
+The project boundary covers the additional detection, control and separation equipment together with its required electrical and pneumatic interfaces. The existing conveyor provides the transport function and is not redesigned as part of this project. Detailed sensor selection, actuator specifications, mounting dimensions, wiring and PLC implementation are documented in the relevant sections of this report.
+
+\subsection{Initial Operating and Design Constraints}
+\begin{itemize}
+  \item The conveyor is intended to run continuously during the separation process.
+  \item The minimum bottle spacing identified in the project requirements is 5 cm.
+  \item The module must distinguish bottles by orientation and avoid removing upright bottles.
+  \item The sensor and actuator mounting brackets are intended to use clamp or profile mounts, without drilling new mounting holes in the conveyor frame. The separate frame opening required for bottle ejection is described in the current layout.
+  \item The current mechanical layout proposes removing one section of the existing conveyor frame to create an ejection opening; the conveyor belt itself remains unmodified.
+  \item The system must interface with the laboratory PLC and include the required emergency-stop function.
+\end{itemize}
+

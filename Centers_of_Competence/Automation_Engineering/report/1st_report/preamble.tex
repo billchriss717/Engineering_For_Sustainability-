@@ -1,0 +1,55 @@
+% ---- Core Geometry & Margins ----
+\usepackage[margin=0.8in, top=1.in, bottom=1.in]{geometry}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{siunitx}
+\usepackage{gensymb}
+
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage[table,xcdraw]{xcolor}
+
+% ---- Font & Micro-Typography ----
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{caption}
+
+% ---- Language & Math ----
+\usepackage[english]{babel}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{csquotes}
+
+% ---- Formatting & Aesthetics ----
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+
+% ---- Color Palette ----
+\definecolor{navyblue}{RGB}{16, 55, 87}
+\definecolor{darkslate}{RGB}{53, 64, 83}
+
+% ---- Bibliography ----
+\usepackage[backend=biber, style=numeric-comp, sorting=nyt, giveninits=true]{biblatex}
+\addbibresource{references.bib}
+
+% ---- Hyperlinks (load LAST) ----
+\usepackage[
+  pdfencoding=auto,
+  colorlinks=true,
+  linkcolor=navyblue,
+  citecolor=navyblue,
+  urlcolor=navyblue,
+]{hyperref}
+\usepackage{cleveref}
+\usepackage{titlesec}
+
+% Simple version: Just change the color (and optionally font/size)
+\titleformat*{\section}{\Large\bfseries\sffamily\color{navyblue}}
+\titleformat*{\subsection}{\large\bfseries\sffamily\color{navyblue}}
+\titleformat*{\subsubsection}{\normalsize\bfseries\sffamily\color{navyblue}}
+% ---- Metadata ----
+\title{Random Thoughts}
+\author{Guetchuin Tadouanla}
+\date{\today}

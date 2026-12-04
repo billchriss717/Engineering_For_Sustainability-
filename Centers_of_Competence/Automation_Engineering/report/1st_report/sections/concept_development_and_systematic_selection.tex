@@ -1,0 +1,193 @@
+\newpage
+\section{CONCEPT DEVELOPMENT AND SYSTEMATIC SELECTION}
+\subsection{Morphological Box}
+The morphological box was used to generate alternative solutions for the main functions identified in the functional structure. Eight functions were considered: bottle separation, bottle orientation detection conveyor speed detection and power conversion, system emergency stop, system activation switch, bottle collection, system controller. Different technical solutions were assigned to each function and then combined to form three complete concepts. \Cref{tab:morph_and_concepts}
+% \begin{table}[htbp]
+%   \centering
+%   \caption{Morphological Box}
+%   \label{tab:morph}
+%   \centering
+%   \begin{tabular}{l l l l}
+%     \toprule
+%     \textbf{Function}              & \textbf{Solution 1}       & \textbf{Solution 2}       & \textbf{Solution 3} \\
+%     \midrule
+%     \textbf{Separation}            & Single Pneumatic cylinder & Double Pneumatic cylinder & Air Jet             \\ \addlinespace[4pt]
+%     \textbf{Orientation detection} & Ultrasonic                & Proximiton optical sensor & Ultrasonic          \\ \addlinespace[4pt]
+%     \textbf{Speed Detection}       & Capacitive False          & Proximiton optical sensor & Ultrasonic          \\\addlinespace[4pt]
+%     \textbf{Power conversion }     & Step down converter       & Step down converter       & Step down converter \\ \addlinespace[4pt]
+%     \textbf{Emergency stop}        & Button                    &                           &                     \\ \addlinespace[4pt]
+%     \textbf{Activation switch}     & Switch                    &                           &                     \\ \addlinespace[4pt]
+%     \textbf{Collection}            & Bin Box                   &                           &                     \\ \addlinespace[4pt]
+%     \textbf{Controller}            & PLC                       &                           &                     \\ \addlinespace[4pt]
+%     \bottomrule
+%   \end{tabular}
+% \end{table}
+%
+% \begin{table}[htbp]
+%   \centering
+%   \caption{Comparison of Concept 1, Concept 2, and Concept 3 selections.}
+%   \label{tab:concepts}
+%   \begin{tabularx}{\textwidth}{c >{\raggedright\arraybackslash}X c >{\raggedright\arraybackslash}X c >{\raggedright\arraybackslash}X}
+%     \toprule
+%     \multicolumn{2}{c}{\textbf{Concept 1}} & \multicolumn{2}{c}{\textbf{Concept 2}} & \multicolumn{2}{c}{\textbf{Concept 3}}                                                                        \\
+%     \cmidrule(lr){1-2} \cmidrule(lr){3-4} \cmidrule(lr){5-6}
+%     \textbf{Sel.}                          & \textbf{Function Choice}               & \textbf{Sel.}                          & \textbf{Function Choice}  & \textbf{Sel.} & \textbf{Function Choice} \\
+%     \midrule
+%     1                                      & Single Pneumatic cylinder              & 2                                      & Double Pneumatic cylinder & 3             & Air Jet                  \\
+%     \addlinespace[4pt]
+%     1                                      & Ultrasonic                             & 2                                      & Proximiton optical sensor & 3             & Ultrasonic               \\
+%     \addlinespace[4pt]
+%     2                                      & Proximiton optical sensor              & 2                                      & Proximiton optical sensor & 3             & Ultrasonic               \\
+%     \addlinespace[4pt]
+%     1                                      & Set down convertor                     & 1                                      & Set down convertor        & 1             & Set down convertor       \\
+%     \addlinespace[4pt]
+%     1                                      & Button                                 & 1                                      & Button                    & 1             & Button                   \\
+%     \addlinespace[4pt]
+%     1                                      & Switch                                 & 1                                      & Switch                    & 1             & Switch                   \\
+%     \addlinespace[4pt]
+%     1                                      & Bin Box                                & 1                                      & Bin Box                   & 1             & Bin Box                  \\
+%     \addlinespace[4pt]
+%     1                                      & PLC                                    & 1                                      & PLC                       & 1             & PLC                      \\
+%     \bottomrule
+%   \end{tabularx}
+% \end{table}
+%
+\begin{table}[htbp]
+  \centering
+  \caption{Morphological box and comparison of Concept 1, Concept 2, and Concept 3 selections.}
+  \label{tab:morph_and_concepts}
+
+  % --- Top Part: Morphological Box ---
+  \textbf{(a) Morphological Box}\par\smallskip
+  \begin{tabularx}{\textwidth}{>{\bfseries}l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+    \toprule
+    Function              & Solution 1                & Solution 2                & Solution 3          \\
+    \midrule
+    Separation            & Single Pneumatic cylinder & Double Pneumatic cylinder & Air Jet             \\
+    \addlinespace[4pt]
+    Orientation detection & Ultrasonic                & Proximiton optical sensor & Ultrasonic          \\
+    \addlinespace[4pt]
+    Speed Detection       & Capacitive False          & Proximiton optical sensor & Ultrasonic          \\
+    \addlinespace[4pt]
+    Power conversion      & Step down converter       & Step down converter       & Step down converter \\
+    \addlinespace[4pt]
+    Emergency stop        & Button                    & ---                       & ---                 \\
+    \addlinespace[4pt]
+    Activation switch     & Switch                    & ---                       & ---                 \\
+    \addlinespace[4pt]
+    Collection            & Bin Box                   & ---                       & ---                 \\
+    \addlinespace[4pt]
+    Controller            & PLC                       & ---                       & ---                 \\
+    \bottomrule
+  \end{tabularx}
+
+  \vspace{25pt}
+
+  % --- Bottom Part: Concept Selection Comparison ---
+  \textbf{(b) Concept 1, Concept 2, and Concept 3 Selections}\par\smallskip
+  \begin{tabularx}{\textwidth}{c >{\raggedright\arraybackslash}X c >{\raggedright\arraybackslash}X c >{\raggedright\arraybackslash}X}
+    \toprule
+    \multicolumn{2}{c}{\textbf{Concept 1}} & \multicolumn{2}{c}{\textbf{Concept 2}} & \multicolumn{2}{c}{\textbf{Concept 3}}                                                                        \\
+    \cmidrule(lr){1-2} \cmidrule(lr){3-4} \cmidrule(lr){5-6}
+    \textbf{Sel.}                          & \textbf{Function Choice}               & \textbf{Sel.}                          & \textbf{Function Choice}  & \textbf{Sel.} & \textbf{Function Choice} \\
+    \midrule
+    1                                      & Single Pneumatic cylinder              & 2                                      & Double Pneumatic cylinder & 3             & Air Jet                  \\
+    \addlinespace[4pt]
+    1                                      & Ultrasonic                             & 2                                      & Proximity optical sensor  & 3             & Ultrasonic               \\
+    \addlinespace[4pt]
+    2                                      & Proximity optical sensor               & 2                                      & Proximity optical sensor  & 3             & Ultrasonic               \\
+    \addlinespace[4pt]
+    1                                      & Step down converter                    & 1                                      & Step down converter       & 1             & Step down converter      \\
+    \addlinespace[4pt]
+    1                                      & Button                                 & 1                                      & Button                    & 1             & Button                   \\
+    \addlinespace[4pt]
+    1                                      & Switch                                 & 1                                      & Switch                    & 1             & Switch                   \\
+    \addlinespace[4pt]
+    1                                      & Bin Box                                & 1                                      & Bin Box                   & 1             & Bin Box                  \\
+    \addlinespace[4pt]
+    1                                      & PLC                                    & 1                                      & PLC                       & 1             & PLC                      \\
+    \bottomrule
+  \end{tabularx}
+\end{table}\newpage
+
+
+\subsection{Systematic decision and selection of sensors}
+Out of the ocean of sensors that could be used as a solution for our bottle detection problem, three candidates were selected and one was chosen out of them. The three sensors are namely; Optoelectronic diffuse sensor Q20 Block sensor, Optoelectronic diffuse sensor M12 Barrel sensor, and Proximity Capacitive sensor. These were chosen mainly due to their immediate availability in the University's laboratory and their potential ability to solve the problem as per requirement list.
+
+\begin{figure}[h!]
+  \centering
+  \includegraphics[scale=0.14]{figures/capacitive_sensor.jpg}
+  \includegraphics[scale=0.14]{figures/lazer_sensor.jpg}
+  \includegraphics[scale=0.14]{figures/proximity_sensor_01.jpg}
+  \caption{Pictures of three proximity sensors, on the far left we have the proximity
+    Capacitive sensor, in the middle the proximity Optoelectronic diffuse Q20 Block sensor,
+    and on the right  the proximity Optoelectronic diffuse sensor M12 Barrel sensor}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Sensor comparison based on specific criteria.}
+  \label{tab:sensors}
+  \begin{tabularx}{\textwidth}{>{\bfseries}X l l >{\raggedright\arraybackslash}p{3.4cm}}
+    \toprule
+    Criteria                                    & M12                                                                  & Q20                                                            & Proximity Capacitive Sensor \\
+    \midrule
+    Transparent object detection                & True                                                                 & False                                                          & True                        \\
+    \addlinespace[4pt]
+    Minimum operating distance of 10\,mm        & \cite{festo2025_soeg_547908,}70--300\,mm (False)                     & \cite{festo_soeg_537724}25--100\,mm (False)                    & $\approx 0$--5\,mm (False)  \\
+    \addlinespace[4pt]
+    Detection of plastic materials              & True                                                                 & False                                                          & True                        \\
+    \addlinespace[4pt]
+    Fluid detection (through plastic container) & False                                                                & False                                                          & False                       \\
+    \addlinespace[4pt]
+    Response time less than $\approx 50$\,ms    & \cite{festo2025_soeg_547908,}1\,ms (True)                            & \cite{festo_soeg_537724}1\,ms (True)                           & $\approx 1$\,ms (True)      \\
+    \addlinespace[4pt]
+    Operation at room temperature               & \cite{festo2025_soeg_547908,}$-25$\textdegree C to $55$\textdegree C & \cite{festo_soeg_537724}$20$\textdegree C to $60$\textdegree C & Unknown                     \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Unfortunately the information collected on the proximity capacitive sensor were experimental as we were unable to have access to its datasheet. Also based on our experiments, we were able to observe an interesting behaviour which doesn’t align with information collected from the datasheet. The proximity Optoelectronic diffuse M12 Barrel sensor is capable of detecting objects at a distance of 10mm, which is of the  required by the system to properly separate lying bottles from upright bottles on the conveyor belt. \\
+
+Based on experimentation and analysis shown in \Cref{tab:sensors}, the M12 proximity barrel sensor fits most of the criteria apart from fluid detection through plastic. This is mainly due to the functioning mechanism of the sensor itself. The M12 and proximity capacitive sensors both output a high voltage upon object detection whereas the Q20 proximity sensor outputs a high voltage upon reception of red light on the receiver side of the sensor.\\
+
+The Q20 sensor requires a reflective barrier (reflector)  to return the red light from its emitter back to its receiver. While experimenting, the red light passed through the transparent bottle and was reflected back by the reflector, hence not suitable for transparent bottle detection.\\
+
+The Capacitive proximity sensor on the other hand was effective at detecting the plastic transparent bottles without any issues but only at a distance less than roughly 5mm. The system requires a minimum operating  distance of 10mm, thus making it not suitable.\\
+
+At last, the M12 barrel proximity sensor could detect plastic and transparent material effectively and is capable of operating at up to 300mm which is more than enough for the application. But can also operate at a close up distance of 10mm. Hence making this the best choice for the application.
+
+\subsection{Actuator Alternatives (3 Solutions)}
+From the analysis of the requirement list and the derived functional diagram, three solution concepts were identified: a single acting pneumatic cylinder, a double acting pneumatic cylinder and an air jet system. Each concept’s working principle is described below.
+
+\begin{itemize}
+  \item  \textbf{Actuator Solution 1 – Single Pneumatic Cylinder:} The Pneumatics system is a safe and clean technology that uses compressed air only[4]. The single pneumatic cylinder is a single-acting pneumatic cylinder powered by compressed air with only one air inlet. The compressed air comes through this inlet and pressurizes the cylinder making the piston move in the forward direction. When the pressure is released, the piston returns to its original position under the action of an internally mounted spring acting in the opposite direction. The forward stroke is therefore worked pneumatically and the return stroke spring-worked.
+
+  \item  \textbf{ Actuator Solution 2 – Double Pneumatic Cylinder:} The double acting pneumatic cylinder is also powered by compressed air but has two air inlets, one on each side of the piston. Compressed air is supplied through the rear port and pushes the piston forward. The compressed air supplied through the port at the piston rod end pushes the piston back into the cylinder. Thus both strokes are air-pressure operated and require no return spring. Though this one works faster than the single pneumatic cylinder in the vertical orientation of the pneumatic cylinder the show very little gravitational force which is negligible[5]
+
+  \item  \textbf{Actuator Solution 3 – Air Jet:} Air Jet The air-blow system uses a specially designed air nozzle to generate a directed airflow. A compressed air supply unit applies pressure to the nozzle through a switching element which opens or closes the compressed air in dependence on a signal of a programmable logic controller (PLC). The disadvantage of this design is that the air pressure cannot be regulated. The nozzle can only be switched on or off and the intensity of the air flow is totally dependent on the pressure of the supply.
+\end{itemize}
+
+
+\subsection{Value Analysis}
+The three concepts were evaluated against the project requirements using the value scale defined in the Value Analysis worksheet, where 0 represents an unusable solution and 10 represents an ideal solution. The evaluation assigns a degree of fulfilment to each requirement and calculates a weighted value using the requirement weight.\\
+
+The table shown in \Cref{fig:val} reproduces the evaluation data from the Value Analysis worksheet. For each concept, the score and its weighted value are shown together. The degree-of-fulfilment columns in the original worksheet were blank, so they are not reproduced here.\\
+
+The worksheet currently displays total weighted values of \textbf{7.61} for Concept 1, \textbf{8.08} for Concept 2 and \textbf{7.18} for Concept 3. On these recorded totals, Concept 2 has the highest score.\\
+
+
+\newpage
+% \subsection{Selected Components and Their Functions}
+\begin{table}[htbp]
+  \caption{Value analysis for all three concepts}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[scale=0.35]{figures/new_val_analysis_01.png}
+  \includegraphics[scale=0.35]{figures/new_val_analysis_02.png}
+  \label{fig:val}
+\end{figure}
+\subsection{Final Concept Selection}
+Based on the totals currently shown in the Value Analysis worksheet, Concept 2 is the leading alternative. It combines a double-acting pneumatic cylinder for separation, a proximity optical sensor for orientation detection and two proximity optical sensors for conveyor speed detection. The double-acting cylinder was selected because it provides powered movement in both directions, allowing the extension and return strokes to be controlled. The proximity optical sensor is the selected option for detecting bottle orientation, while the two proximity optical sensors are selected to provide the signals needed for conveyor-speed detection. Together, these components form the concept carried forward for detailed design.

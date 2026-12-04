@@ -1,0 +1,128 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[margin=1in, top=1.2in, bottom=1.2in]{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+% ---- Font & Micro-Typography ----
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{longtable}
+\usepackage[table,xcdraw]{xcolor}
+% ---- Formatting & Aesthetics ----
+\usepackage{graphicx}
+% ---- Bibliography ----
+
+\definecolor{navyblue}{RGB}{16, 55, 87}
+\definecolor{darkslate}{RGB}{53, 64, 83}
+\usepackage[backend=biber, style=numeric-comp, sorting=nyt, giveninits=true]{biblatex}
+\usepackage[
+  pdfencoding=auto,
+  colorlinks=true,
+  linkcolor=navyblue,
+  citecolor=navyblue,
+  urlcolor=navyblue,
+]{hyperref}
+\usepackage{csquotes}
+\usepackage{cleveref}
+
+% ====================================================================================
+\begin{document}
+
+\begin{center}
+  \LARGE\textbf{Electrical Installation}\\
+  \large{T.G.B}
+\end{center}
+
+
+%-------------------------------
+% Electrical Installation
+%-------------------------------
+\section{Electrical connection}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[scale=0.3]{figures/Electrical_installation.jpg}
+  \caption{System Electrical Installation}
+  \label{fig:elec_instl}
+\end{figure}
+
+\noindent At the center of the system's electrical connection is a distribution box (\Cref{fig:elec_instl}). The distribution box is powered by the
+\textbf{electrical power supply} unit and provides power to the following system components: sensors, indicator light,
+emergency stop switches, and Activation switch.\\
+
+\noindent On the other hand, all signal connections are received or provided by the PLC unit as either inputs or outputs.
+The three sensors connect to the PLC via their Q1 pins. The actuator receives signals from the PLC through  the \textbf{valve}
+and the valve  supplies pneumatic energy to the actuator using the  \textbf{pneumatic power supply}. \Cref{tab:comp_map} shows the PLC to components mapping.
+
+
+\noindent
+\begin{table}[htbp]
+  \centering
+  \caption{Component and PLC port mapping}
+  \label{tab:comp_map}
+  \begin{tabular}{
+      >{\raggedright\arraybackslash}p{0.23\textwidth}
+      >{\raggedright\arraybackslash}p{0.35\textwidth}
+    }
+    \toprule
+    \textbf{Component}  & \textbf{Function in the module}   \\
+    \midrule
+    \textbf{$P_{I0.0}$} & Optical sensor M12 $S_1$ (top)    \\
+    \textbf{$P_{I0.1}$} & Optical sensor M12 $S_2$ (bottom) \\
+    \textbf{$P_{I0.2}$} & Optical sensor Q30 $S_3$ (speed)  \\
+    \textbf{$P_{I0.3}$} & Activation switch                 \\
+    \textbf{$P_{I0.4}$} & Emergency stop switch 1           \\
+    \textbf{$P_{I0.5}$} & Emergency stop switch 2           \\
+    \textbf{$P_{Q0.0}$} & Actuator valve                    \\
+    \textbf{$P_{Q0.1}$} & Light Indicator                   \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Challenges}
+There is quite a distance between the PLC unit and our system, requiring wires long enough to make the electrical connection between the system and the PLC unit.
+These wires had to be kept under a wire protection bridge in order to avoid accidents like tripping. At the level of the system itself, multiple
+wiring connections needed to be grouped together and kept tidy for clarity sake.
+
+\section{Changes to the diagram}
+\begin{table}[htbp]
+  \centering
+  \label{tab:test}
+  \begin{tabular}{
+      >{\raggedright\arraybackslash}p{0.23\textwidth}
+      >{\raggedright\arraybackslash}p{0.35\textwidth}
+    }
+    \toprule
+    \textbf{Initial mapping} & \textbf{New mapping} \\
+    \midrule
+    \textbf{$P_{A}$}         & {$P_{I0.2}$}         \\
+    \textbf{$P_{B}$}         & {$P_{I0.1}$}         \\
+    \textbf{$P_{C}$}         & {$P_{I0.0}$}         \\
+    \textbf{$P_{D}$}         & {$P_{Q0.0}$}         \\
+    \textbf{$P_{E}$}         & {$P_{I0.4}$}         \\
+    \textbf{$P_{F}$}         & {$P_{I0.5}$}         \\
+    \textbf{$P_{G}$}         & {$P_{I0.3}$}         \\
+    \textbf{$P_{H}$}         & {$P_{Q0.1}$}         \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+
+\end{document}
+
+% \begin{itemize}
+%   \item The actuator valve is supplied by the distribution
+%   \item The power supply supplies energy to the distribution box.
+%   \item  All three sensors, activation switch and indicator lights are connected to the distribution
+%         box
+%   \item The distribution box powers the following components:
+%         \begin{enumerate}
+%           \item Optical sensor S1(Top)
+%           \item Optical sensor S2(Bottom)
+%           \item Optical sensor S2(Speed)
+%           \item Indicator light
+%           \item Emergency stop switches
+%           \item Activation switch
+%           \item Actuator valve
+%         \end{enumerate}
+%   \item The different system components are connected to PLC unit through various ports according to the below mapping shown in \Cref{tab:comp_map}
+% \end{itemize}

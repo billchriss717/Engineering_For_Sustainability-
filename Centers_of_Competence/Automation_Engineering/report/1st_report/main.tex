@@ -1,0 +1,27 @@
+\documentclass[10pt, a4paper]{article}
+\input{preamble.tex}
+\setlength{\parindent}{0pt}
+% ====================================================================================
+\begin{document}
+\input{titlepage.tex}
+\newpage
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+\tableofcontents
+\listoftables
+\listoffigures
+\newpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\input{sections/introduction_and_system_overview.tex}
+\input{sections/requirements_list_and_functional_structure.tex}
+\input{sections/concept_development_and_systematic_selection.tex}
+\input{sections/detailed_design_and_component_selection.tex}
+\input{sections/actuator_and_mechanical_installation.tex}
+\input{sections/conclusion.tex}
+
+\nocite{*}
+\printbibliography
+\end{document}

@@ -1,0 +1,130 @@
+\section{Actuator: Component Overview \& Machine Setup Guide}
+\subsection{Technical Specifications, Operating Range \& Interfaces (Double-Acting Pneumatic Cylinder)}
+\begin{table}[htbp]
+  \centering
+  \caption{Pneumatic cylinder parameters and typical industrial values}
+  \label{tab:pneumatic_cylinder_params}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{0.26\textwidth} >{\raggedright\arraybackslash}p{0.66\textwidth}}
+    \toprule
+    \textbf{Parameter}                          & \textbf{Typical Industrial Values \& Characteristics}                                                                                                                                                                                                                                                                                                                                                                                         \\
+    \midrule
+    \textbf{Operating Range}                    & Bore diameter ($D$): typically \textbf{32--125\,mm} for ISO 15552 profile cylinders (and \textbf{8--100+\,mm} across compact/round double-acting lines); Stroke length: typically \textbf{1--2800\,mm} depending on bore and variant (no return-spring buckling limit); Operating pressure: typically \textbf{0.4--12\,bar (0.04--1.2\,MPa)} on DSBC datasheets, with \textbf{6\,bar (0.6\,MPa)} as the common industrial reference pressure. \\ \addlinespace[4pt]
+    \textbf{Pneumatic \& Electrical Interfaces} & Driven via a \textbf{5/2-way} directional control valve with two working ports alternately pressurizing and venting each chamber, typically controlled by a \textbf{24\,V DC} PLC digital output. End-position feedback via \textbf{24\,V DC} magnetic reed or solid-state Hall-effect sensors in profile slots or continuous positions.                                                                                                      \\ \addlinespace[4pt]
+    \textbf{Accuracy \& Repeatability}          & End-of-stroke repeatability against mechanical stops/cushioned end caps is typically on the order of \textbf{$\pm 0.05$\,mm} (application/load-dependent); mid-stroke positioning accuracy is limited without external mechanical stops or closed-loop feedback due to air compressibility.                                                                                                                                                   \\ \addlinespace[4pt]
+    \textbf{Response Time}                      & Total cycle/actuation time depends on valve switching, supply pressure, tubing length, bore air volume, and flow control/cushioning settings (often tens to hundreds of milliseconds per stroke depending on bore, stroke, and flow rate).                                                                                                                                                                                                    \\ \addlinespace[4pt]
+    \textbf{Environmental Limits}               & Standard ambient temperature: \textbf{$-20\,^\circ\text{C}$ to $+80\,^\circ\text{C}$} on DSBC datasheets; requires conditioned compressed air per \textbf{ISO 8573-1} (e.g., class 7:4:4) and optional scrapers (A1/A2) or bellows (P2) in dusty/harsh environments.                                                                                                                                                                          \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+\begin{figure}
+  \centering
+  \includegraphics[scale=0.3]{figures/Double_acting_pneumatic.png}
+  \caption{Double-Acting Pneumatic Cylinder with air in and out effects}
+\end{figure}
+
+The above figure 6 shows how the air changes the direction of the piston. When compressed air enters into the rear chamber it pushes the piston along with the rod to the outward direction but when compressed air enters in the front side it takes back the piston and piston rod inward.
+Operating Principle\\
+Based on Pascal law of pressure force\\
+The pressure created by the compressed air in the piston surface and this pressure generate force on the piston surface. This force can be determined by the following equation.
+$$
+  F = P\times A
+$$
+
+Where, F is the force(N), P is the air pressure(Pa) A is the effective piston area($m^2$)
+\subsection{Step-by-Step Actuator, Frame, Guard & Collection Bin Setup on the Machine}
+\textbf{Actuator Mounting Frame Placement}\\
+The frame stands on the right side of the conveyor, halfway along the belt, and close to the compressed-air supply, following the placement rules in Table 10.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Actuator Mounting Frame Placement Rules}
+  \label{tab:actuator_placement_rules}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{0.34\textwidth} >{\raggedright\arraybackslash}p{0.58\textwidth}}
+    \toprule
+    \textbf{Placement Rule}                     & \textbf{Reason}                                                                                 \\
+    \midrule
+    \textbf{Right side of the conveyor}         & The bin is on the opposite (left) side, so the cylinder pushes bottles across the belt into it. \\ \addlinespace[4pt]
+    \textbf{Middle of the belt length}          & The sensors have space before the cylinder to detect each bottle in time.                       \\ \addlinespace[4pt]
+    \textbf{Close to the air supply}            & Short air hoses: faster cylinder response and less pressure loss.                               \\ \addlinespace[4pt]
+    \textbf{Bin directly opposite the cylinder} & The pushed bottle falls straight into the bin.                                                  \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+
+\textbf{Parts of the Frame \& Modular Adjustment}\\
+The frame has five main parts, all made from slotted aluminium profile and joined with corner brackets and M6 screws (Table 6). The beam is the backbone of the frame: the legs hold it up, and the centre profile and the angle profile hang from it like an “L” with a foot. Because every part is fixed with slot nuts, each one can slide along its slot before it is tightened, which allows easy adjustment of the height and position of the actuator without drilling into the conveyor.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Parts of the Slotted Aluminium Actuator Mounting Frame}
+  \label{tab:actuator_mounting_frame_parts}
+  \begin{tabular}{>{\centering\arraybackslash}p{0.07\textwidth} >{\raggedright\arraybackslash}p{0.22\textwidth} >{\centering\arraybackslash}p{0.09\textwidth} >{\raggedright\arraybackslash}p{0.27\textwidth} >{\raggedright\arraybackslash}p{0.27\textwidth}}
+    \toprule
+    \textbf{No.} & \textbf{Part}                         & \textbf{Qty} & \textbf{Position}                                                          & \textbf{Job}                                                    \\
+    \midrule
+    1            & \textbf{Leg}                          & 2            & Upright, screwed to the side profile of the conveyor                       & Fix the frame to the conveyor and carry all the weight.         \\ \addlinespace[4pt]
+    2            & \textbf{Beam}                         & 1            & Horizontal, across the top ends of both legs, parallel to the belt         & Ties the legs together and makes the frame stiff.               \\ \addlinespace[4pt]
+    3            & \textbf{Centre profile}               & 1            & Vertical, fixed to the middle of the beam                                  & Brings the actuator down (or up) to bottle height.              \\ \addlinespace[4pt]
+    4            & \textbf{Angle profile (actuator arm)} & 1            & Horizontal, at $90^\circ$ to the centre profile, pointing towards the belt & The cylinder holder is mounted on it.                           \\ \addlinespace[4pt]
+    5            & \textbf{Corner brackets}              & 6--8         & At every joint, on the inside corner (M6 screws \& slot nuts)              & Keep each joint at exactly $90^\circ$ and stop it from bending. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}
+  \centering
+  \includegraphics[scale=0.3]{figures/Actuator_frame.png}
+  \caption{Mechanical installation of the double pneumatic cylinder mounting frame.}
+\end{figure}
+
+\begin{enumerate}
+  \item  \textbf{Frame assembly \& placement:}
+        Join the 2 upright legs, horizontal beam, vertical centre profile, and 90° angle profile using 6–8 inside corner brackets, M6 screws, and slot nuts. Mount the frame on the right side halfway along the conveyor belt, close to the compressed-air supply.
+  \item \textbf{Height \& position adjustment:}Slide the centre profile and angle profile along their slots to align the cylinder holder at lying-bottle height, verify full stroke across the belt, and tighten all M6 slot nuts.
+  \item  \textbf{Safety guard installation:}Mount protective guard with rounded edges (no sharp edges) around moving parts.
+
+  \item  \textbf{Collection bin placement:}Place the collection bin directly opposite the cylinder on the left side of the conveyor so 100\% of rejected bottles fall straight inside.
+\end{enumerate}
+
+\subsection{Actuator Power/Pneumatic Connections \& PLC Output Mapping}
+
+A 5/2-way directional control valve controls the double-acting cylinder. A PLC output energizes the valve actuator (solenoid or pilot stage) to shift the valve. With a spring-return 5/2-way valve, removing the PLC signal lets the valve's internal return spring shift the spool back; with a double-actuated 5/2-way valve, the valve holds its position until actuated in the opposite direction. The circuit includes:
+\begin{itemize}
+  \item Double-acting cylinder (no internal return spring; air-driven in both directions)
+  \item 5/2-way directional control valve (PLC-controlled actuation; internal return spring on a spring-return model)
+  \item Supply air source connected to the 5/2-way valve
+  \item Air connections between valve and cylinder
+  \item PLC output connected to the valve actuator
+\end{itemize}
+
+PLC advance signal When the PLC energizes the advance actuator of the 5/2-way valve, supply air is routed to the cylinder piston side while the piston-rod side is exhausted. Pressure on the full piston area advances the piston rod until full extension is reached.\\
+
+Return to initial position When the PLC advance signal is removed on a spring-return 5/2-way valve (or when the PLC actuates the return side on a double-actuated valve), the valve shifts back so supply air feeds the piston-rod side and the piston side exhausts through the valve exhaust port, retracting the piston rod.\\
+
+Note Extension and retraction speeds can differ because the annular area and volume on the piston-rod side are smaller than on the full piston side, and flow controls or supply pressure may also be adjusted on each line
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[scale=0.2]{figures/functioning_cylinder.png}
+  \caption{How double acting cylinder connect with 5/2 valve}
+  \label{fig:arnob}
+\end{figure}
+
+[X] bar" is a placeholder for the compressed air supply pressure (in bar) fed to the pneumatic system.\\
+In industrial pneumatics and typical lab setups, 6 bar is a standard working pressure
+
+\begin{table}[htbp]
+  \centering
+  \caption{Actuator, Safety \& Indicator Wiring / Pneumatic Assignment}
+  \label{tab:actuator_safety_wiring}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{0.25\textwidth} >{\raggedright\arraybackslash}p{0.23\textwidth} >{\raggedright\arraybackslash}p{0.22\textwidth} >{\raggedright\arraybackslash}p{0.22\textwidth}}
+    \toprule
+    \textbf{Component}                           & \textbf{Connection}     & \textbf{PLC / Supply Address} & \textbf{Function \& Safe State}      \\
+    \midrule
+    \textbf{Double Pneumatic Cylinder (Extend)}  & 24\,V DC + [X]\,bar air & \texttt{Q0.0}                 & Extends pusher to eject lying bottle \\ \addlinespace[4pt]
+    \textbf{Double Pneumatic Cylinder (Retract)} & 24\,V DC + [X]\,bar air & \texttt{Q0.1}                 & Retracts pusher to home position     \\ \addlinespace[4pt]
+    \textbf{Power ON-OFF}                        & Emergency Stop          & \texttt{NC Safety Contacts}   & \texttt{I0.4}                        \\
+    \bottomrule
+  \end{tabular}
+\end{table}
