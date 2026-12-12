@@ -5,6 +5,8 @@
 *.ppt
 *.log
 *.aux
+*.lot
+*.lof
 *.bcf
 *.gz
 *.fls
