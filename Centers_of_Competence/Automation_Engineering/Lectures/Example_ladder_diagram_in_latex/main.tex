@@ -1,0 +1,67 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[margin=1in, top=1.2in, bottom=1.2in]{geometry}
+% ---- Font & Micro-Typography ----
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{tikz}
+% ---- Formatting & Aesthetics ----
+\usepackage{graphicx}
+% ---- Bibliography ----
+\usepackage[backend=biber, style=numeric-comp, sorting=nyt, giveninits=true]{biblatex}
+
+
+% ====================================================================================
+\begin{document}
+
+\begin{center}
+  \LARGE\textbf{This is a test document}\\
+  \large{T.G.B}
+\end{center}
+% symbols: centre x, centre y, label
+\newcommand{\NO}[3]{% normally open contact  --| |--
+  \draw (#1-0.5,#2) -- (#1-0.15,#2);
+  \draw (#1-0.15,#2-0.25) -- (#1-0.15,#2+0.25);
+  \draw (#1+0.15,#2-0.25) -- (#1+0.15,#2+0.25);
+  \draw (#1+0.15,#2) -- (#1+0.5,#2);
+  \node[above] at (#1,#2+0.25) {#3};}
+
+\newcommand{\NC}[3]{% normally closed contact  --|/|--
+  \NO{#1}{#2}{#3}
+  \draw (#1-0.25,#2-0.25) -- (#1+0.25,#2+0.25);}
+
+\newcommand{\coil}[3]{% output coil  --( )--
+  \draw (#1-0.5,#2) -- (#1-0.25,#2);
+  \draw (#1+0.25,#2) -- (#1+0.5,#2);
+  \draw (#1,#2) circle (0.25);
+  \node[above] at (#1,#2+0.25) {#3};}
+
+\begin{tikzpicture}
+  % rails
+  \draw[thick] (0,0) -- (0,-4.5);
+  \draw[thick] (10,0) -- (10,-4.5);
+
+  % rung 1: stop (NC), start (NO) in parallel with seal-in, coil K1
+  \draw (0,-1) -- (1.5,-1);
+  \NC{2}{-1}{S0}
+  \draw (2.5,-1) -- (3.5,-1);
+  \NO{4}{-1}{S1}
+  \draw (4.5,-1) -- (7,-1);
+  \coil{7.5}{-1}{K1}
+  \draw (8,-1) -- (10,-1);
+  % seal-in branch
+  \draw (3,-1) -- (3,-2) -- (3.5,-2);
+  \NO{4}{-2}{K1}
+  \draw (4.5,-2) -- (5.5,-2) -- (5.5,-1);
+  \fill (3,-1) circle (0.05) (5.5,-1) circle (0.05);
+
+  % rung 2: K1 contact switches lamp H1
+  \draw (0,-3.5) -- (2.5,-3.5);
+  \NO{3}{-3.5}{K1}
+  \draw (3.5,-3.5) -- (7,-3.5);
+  \coil{7.5}{-3.5}{H1}
+  \draw (8,-3.5) -- (10,-3.5);
+\end{tikzpicture}
+
+
+\end{document}

@@ -1,0 +1,37 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[margin=1in, top=1.2in, bottom=1.2in]{geometry}
+% ---- Font & Micro-Typography ----
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+% ---- Formatting & Aesthetics ----
+\usepackage{graphicx}
+% ---- Bibliography ----
+\usepackage[backend=biber, style=numeric-comp, sorting=nyt, giveninits=true]{biblatex}
+
+
+% ====================================================================================
+\begin{document}
+
+\begin{center}
+  \LARGE\textbf{Speed detection implementation}\\
+  \large{T.G.B}
+\end{center}
+
+\section{list of issues to be solved for the final project implementation}
+There are still lot's of things to do for tomorrow  beginning with the \textbf{speed detection logic}.
+Also the sensing and actuation duration needs to be taken care of somehow.
+\subsection{Speed detection}
+The formula for speed is:
+\begin{equation}
+  \mathbf{v = \frac{d}{t}}
+\end{equation}
+
+\begin{itemize} \item the distance is measured to be $\mathbf{200mm}$
+\item The time  \textbf{t} is unknown  as well as the speed since that is actually what we are trying to compute in this case.
+\end{itemize}
+The aim is to  detect a bottle between the speed sensor and the orientation sensors. So when the speed sensor detects the bottle, 
+the time needs to be recorded. This could be done by using a contactor in combination with a set coil. The contactor in this case 
+will represent the speed sensor and the coil with be a \textbf{memory element M}
+
+\end{document}

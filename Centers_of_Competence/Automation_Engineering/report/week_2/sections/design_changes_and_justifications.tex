@@ -1,0 +1,136 @@
+\section{Design Changes and Justifications}
+%----------------------------------------------------------
+%----------------------Frame 1-----------------------------
+%----------------------------------------------------------
+\begin{frame}{Design Changes and Justifications}
+  \centering
+  {\bfseries\large 3 Diffuse Optical Proximity Sensors To 2 Diffuse Optical Proximity Sensors And 1 Retro-reflective Sensor}
+  \\[2em]
+        \begin{itemize}
+          \item Initial design used  \textbf{3 Optical proximity sensors} but due to limited availability of the sensor type,
+            the third sensor type was replaced  with a retro-reflective sensor.
+        \end{itemize}
+\end{frame}
+\note{
+  \begin{itemize}
+    \item Alright so Coming to the  system design changes and justifications. Our first design change is moving from  ....
+    \item The initial design proposed using \textbf{three sensors of the same type}. However,due to the limited availability of 
+      optical proximity sensors, a retro-reflective sensor was selected as the third sensor.
+    \item This was then \textbf{incorporated} into the system to support the conveyor speed detection.
+  \end{itemize}
+}
+
+%----------------------------------------------------------
+%----------------------Frame 2-----------------------------
+%----------------------------------------------------------
+\begin{frame}{Design Changes and Justifications}
+  \centering
+  \begin{columns}[T,onlytextwidth]
+    \column{0.38\textwidth}
+    \begin{itemize}
+      \item Sends polarised red light to a reflector\\[1em]
+      \item Object blocks the returning light, which triggers the sensor \\[1em]
+      \item PNP output signals the PLC
+    \end{itemize}
+
+    \column{0.48\textwidth}
+    \begin{figure}
+      \includegraphics[scale=0.15]{./figures/retro-reflective_sensor_setup.jpg}
+    \end{figure}
+  \end{columns}
+\end{frame}
+\note{
+  \begin{enumerate}
+    \item Let's quickly have a look at the functioning mechanism of the sensor itself.
+    \item The sensor disposes of and emitter for polarised red light and a receiver.
+    \item The sensor emits a beam toward a reflector, which is reflected back to the receiver.
+    \item Detection of an object is when the light beam is interrupted. Interruption is achieved by an opaque object, otherwise if the object is transparent, the light beam passes through.
+    \item The sensor has a PNP output type, meaning it outputs a high voltage upon obstruction of the light beam.
+  \end{enumerate}
+}
+
+
+%----------------------------------------------------------
+%----------------------Frame 3-----------------------------
+%----------------------------------------------------------
+\begin{frame}{Design Changes and Justifications}
+  \centering
+  {\bfseries\large Modification Of Actuator Mounting Frame And Arrangement}
+  \begin{figure}
+    \includegraphics[scale=0.30]{figures/Current_actuator_frame.png}
+    \includegraphics[scale=0.30]{figures/Initial_actuator_frame.png}
+  \end{figure}
+\end{frame}
+\note{
+  \begin{itemize}
+    \item The initial design featured a wide body frame, which allowed the
+        actuator frame to stand freely on the ground without additional support.
+    \item But this design required installation required more space and given the fact that we needed to accommodate  
+        an electrical distribution unit, it was best for us for something slimmer 
+    \item Consequently, the wide stand at the base of the frame was removed, and
+        the upper part of the frame was mounted directly on the conveyor body.
+    \end{itemize}
+}
+
+%----------------------------------------------------------
+%----------------------Frame 4-----------------------------
+%----------------------------------------------------------
+\begin{frame}{Design Changes and Justifications}
+  \centering
+  {\bfseries\large Current Actuator Mounting Frame And Arrangement}
+  \begin{figure}
+    \includegraphics[scale=0.19]{figures/Actuator.jpg}
+  \end{figure}
+\end{frame}
+\note{
+  \begin{itemize}
+      \item Here is the Current Actuator setup. Up top we have the Double acting cylinder attached to the top part and the 5/2-way single solenoid valve attached underneath.
+    \end{itemize}
+}
+
+%----------------------------------------------------------
+%----------------------Frame 5-----------------------------
+%----------------------------------------------------------
+\begin{frame}{Design Changes and Justifications}
+  \centering
+  {\bfseries\large Increase In Distance Between The Orientation Sensor Setup  And Speed Sensor}
+  \\[0.5em]
+        \begin{itemize}
+          \item Orientation sensor setup to speed sensor Distance: \textbf{5cm}  to \textbf{20cm}
+        \end{itemize}
+        \\[3em]
+  \centering
+  {\bfseries\large Increase In Distance Between The Orientation Sensor Setup  And Actuator setup}
+  \\[0.5em]
+        \begin{itemize}
+          \item Orientation sensor setup to actuator setup Distance:  \textbf{30cm}
+        \end{itemize}
+\end{frame}
+\note{
+  \begin{itemize}
+          \item Furthermore, the distance between the Orientation sensors setup and speed sensor was increased from $5cm$  in our initial
+            setup to 20cm in the current one.
+          \item The adjustment was made to provide greater spacing for more reliable speed detection.
+          \item This provides sufficient space for mounting and arranging the other system components. Mainly the distribution box in between.
+  \end{itemize}
+}
+
+%----------------------------------------------------------
+%----------------------Frame 6-----------------------------
+%----------------------------------------------------------
+\begin{frame}{Design Changes and Justifications}
+  \centering
+  {\bfseries\large Transparent Bottle Detection Limitation}
+  \begin{figure}
+    \includegraphics[scale=0.13]{figures/Bottle_sensor_Orientation.jpg}
+    \includegraphics[scale=0.13]{figures/tapped_bottle.jpg}
+  \end{figure}
+\end{frame}
+\note{
+  \begin{itemize}
+      \item  Due to the limited sensor availability, some changes needed to be made on our target object.
+      \item The retro-reflective sensor detection mechanism requires the object placed between the sensor and 
+        the reflective barrier to be opaque rather than transparent as the red emitted passes through transparent objects. 
+      \item  As a result the transparent bottles have been taped for accurate detection.
+    \end{itemize}
+}

@@ -1,0 +1,79 @@
+\input{preamble.tex}
+
+% --------------------------------------------------
+% Document
+% --------------------------------------------------
+\begin{document}
+
+% Title slide
+{
+\setbeamertemplate{footline}{}
+\begin{frame}[plain]
+  \vspace{0.8cm}
+
+  {\color{teal}\rule{1.2cm}{2pt}}
+
+  \vspace{0.7cm}
+
+  {\usebeamerfont{title}\color{navy}
+    Automation Separation Module\par}
+
+  \vspace{0.4cm}
+
+  {\usebeamerfont{subtitle}\usebeamercolor{subtitle}
+    Week 2 Update: Electrical Installation, Mechanical Installation, and PLC Integration\par}
+
+  \vspace{1.0cm}
+
+  {\color{line}\rule{\textwidth}{0.5pt}}
+
+  \vspace{0.4cm}
+
+
+  {\small\color{muted}
+    Engineering for Sustainability\par}
+
+  \vfill
+
+  {\small\color{muted}\today}
+  \vspace{0.3cm}
+\end{frame}
+}
+
+% Contents
+\begin{frame}{Presentation overview}
+  \tableofcontents[pausesections]
+\end{frame}
+
+\input{sections/introduction.tex}
+\input{sections/mechanical_installation.tex}
+\input{sections/design_changes_and_justifications.tex}
+\input{sections/electrical_installation.tex}
+\input{sections/plc_system.tex}
+\input{sections/sensor_testing.tex}
+\input{sections/conclusion.tex}
+
+% --------------------------------------------------
+% Closing slide
+% --------------------------------------------------
+
+{
+  \setbeamertemplate{footline}{}
+  \begin{frame}[plain]
+    \vfill
+
+    {\color{teal}\rule{1.2cm}{2pt}}
+
+    \vspace{0.5cm}
+
+    {\Huge\bfseries\color{navy} Thank you.}
+
+    \vspace{0.25cm}
+
+    {\large\color{muted} Questions and discussion}
+
+    \vfill
+  \end{frame}
+}
+
+\end{document}

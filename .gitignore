@@ -3,8 +3,6 @@
 *.pptx
 *.pptx#
 *.ppt
-*.jpg
-*.png
 *.log
 *.aux
 *.bcf

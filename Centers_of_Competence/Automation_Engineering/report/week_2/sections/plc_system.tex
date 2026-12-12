@@ -1,0 +1,51 @@
+\section{PLC System}
+%----------------------------------------------------------
+%----------------------Frame 1-----------------------------
+%----------------------------------------------------------
+\begin{frame}{PLC System}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.48\textwidth}
+    \begin{itemize}
+      \item A common industrial controller that reads sensor signals and controls actuators.\\ [1em]
+      \item Consist of 3 main parts:  \textbf{input module},  \textbf{central processing unit}, and  \textbf{output module}\\ [1em]
+      \item TIA portal is the software used in writing programs  for the  \textbf{Siemens PLC}.
+    \end{itemize}
+
+    \column{0.48\textwidth}
+    \begin{figure}
+      \includegraphics[scale=0.40]{./figures/plc_unit.png}
+    \end{figure}
+  \end{columns}
+
+\end{frame}
+
+%----------------------------------------------------------
+%----------------------Frame 2-----------------------------
+%----------------------------------------------------------
+\begin{frame}{PLC System}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.48\textwidth}
+    \begin{itemize}
+    \item  \textbf{CPU}: Siemens SIMATIC S7-300 CPU 315F-2 PN/DP (6ES7 315-2FJ14-0AB0), placed in Slot 2 \\ [1em]
+    \item \textbf{Digital I/O}:Siemens SM 323 DI16/DO16xDC24V (6ES7 323-1BL00-0AA0), placed in Slot 4
+    \end{itemize}
+
+    \column{0.48\textwidth}
+    \begin{figure}
+      \includegraphics[scale=0.40]{./figures/TIA_config.png}
+    \end{figure}
+  \end{columns}
+
+\end{frame}
+
+%----------------------------------------------------------
+%----------------------Frame 3-----------------------------
+%----------------------------------------------------------
+\begin{frame}{PLC System}
+  \centering
+  {\bfseries\large Data Address Table of I/O Addresses and Labels in TIA Portal}
+\begin{figure}
+\includegraphics[scale=0.20]{figures/Data_table_IO.png}
+\end{figure}
+\end{frame}
+
